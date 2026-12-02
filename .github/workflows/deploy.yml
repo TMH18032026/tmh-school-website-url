@@ -26,42 +26,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Create .env file from secret
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: printf "%s\n" "$ENV_FILE" > .env
+
       - name: Build project
         run: npm run build
         env:
           BASE_PATH: /tmh-school-website-url/
-          VITE_SCHOOL_NAME: ${{ vars.VITE_SCHOOL_NAME }}
-          VITE_SCHOOL_SHORT_NAME: ${{ vars.VITE_SCHOOL_SHORT_NAME }}
-          VITE_SCHOOL_PLACE: ${{ vars.VITE_SCHOOL_PLACE }}
-          VITE_SCHOOL_ADDRESS: ${{ vars.VITE_SCHOOL_ADDRESS }}
-          VITE_HOSTEL_ADDRESS: ${{ vars.VITE_HOSTEL_ADDRESS }}
-          VITE_MOTTO: ${{ vars.VITE_MOTTO }}
-          VITE_OFFICE_HOURS: ${{ vars.VITE_OFFICE_HOURS }}
-          VITE_ADMISSION_SESSION: ${{ vars.VITE_ADMISSION_SESSION }}
-          VITE_DIRECTOR_NAME: ${{ vars.VITE_DIRECTOR_NAME }}
-          VITE_PRINCIPAL_NAME: ${{ vars.VITE_PRINCIPAL_NAME }}
-          VITE_CHAIRMAN_NAME: ${{ vars.VITE_CHAIRMAN_NAME }}
-          VITE_MANAGER_NAME: ${{ vars.VITE_MANAGER_NAME }}
-          VITE_PHONE: ${{ vars.VITE_PHONE }}
-          VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
-          VITE_EMAIL: ${{ vars.VITE_EMAIL }}
-          VITE_QUERY_EMAIL: ${{ vars.VITE_QUERY_EMAIL }}
-          VITE_NOTIFY_EMAILS: ${{ vars.VITE_NOTIFY_EMAILS }}
-          VITE_EMAILJS_SERVICE_ID: ${{ vars.VITE_EMAILJS_SERVICE_ID }}
-          VITE_EMAILJS_TEMPLATE_ID: ${{ vars.VITE_EMAILJS_TEMPLATE_ID }}
-          VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY }}
-          VITE_GREENAPI_ID_INSTANCE: ${{ vars.VITE_GREENAPI_ID_INSTANCE }}
-          VITE_GREENAPI_TOKEN: ${{ secrets.VITE_GREENAPI_TOKEN }}
-          VITE_GREENAPI_URL: ${{ vars.VITE_GREENAPI_URL }}
-          VITE_WHATSAPP_RECIPIENTS: ${{ vars.VITE_WHATSAPP_RECIPIENTS }}
-          VITE_INSTAGRAM_URL: ${{ vars.VITE_INSTAGRAM_URL }}
-          VITE_FACEBOOK_URL: ${{ vars.VITE_FACEBOOK_URL }}
-          VITE_YOUTUBE_URL: ${{ vars.VITE_YOUTUBE_URL }}
-          VITE_SCHOOL_MAP_LINK: ${{ vars.VITE_SCHOOL_MAP_LINK }}
-          VITE_HOSTEL_MAP_LINK: ${{ vars.VITE_HOSTEL_MAP_LINK }}
-          VITE_MAP_EMBED_URL: ${{ vars.VITE_MAP_EMBED_URL }}
-          VITE_FEE_REGISTRATION: ${{ vars.VITE_FEE_REGISTRATION }}
-          VITE_FEE_ADMISSION: ${{ vars.VITE_FEE_ADMISSION }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
